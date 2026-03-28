@@ -5,6 +5,8 @@ import (
 	"sync"
 )
 
+// Что выведет программа?
+
 var counter int
 
 func main() {

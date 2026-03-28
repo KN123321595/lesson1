@@ -6,6 +6,11 @@ import (
 	"time"
 )
 
+// Worker pool - это паттерн, который огриничивает количество одновременно работающих задач
+// паттерн worker pool — несколько долгоживущих горутин читают из канала jobs
+// и обрабатывают задачи по мере поступления. После отправки всех задач канал закрывают (close):
+// range по закрытому каналу завершается, воркеры выходят из цикла. WaitGroup дожидается всех воркеров.
+
 func main() {
 	const (
 		numJobs    = 20
@@ -17,18 +22,19 @@ func main() {
 
 	for w := 0; w < numWorkers; w++ {
 		wg.Add(1)
-		go func(workerID int) {
+		go func() {
 			defer wg.Done()
 			for id := range jobs {
 				time.Sleep(20 * time.Millisecond)
-				fmt.Println("worker", workerID, "job", id, "done")
+				fmt.Println("worker", w, "job", id, "done")
 			}
-		}(w)
+		}()
 	}
 
 	for j := 0; j < numJobs; j++ {
 		jobs <- j
 	}
+
 	close(jobs)
 
 	wg.Wait()

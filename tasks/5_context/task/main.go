@@ -5,8 +5,10 @@ import (
 	"time"
 )
 
-// Background work runs in a loop. Stop it when main decides to finish
-// (here after ~200ms) — without context cancellation the goroutine keeps running.
+// Фоновая горутина долго крутит цикл с паузами.
+// Задача: после того как main решит закончить (здесь — через ~200ms), корректно остановить воркер.
+// В текущем виде у горутины нет сигнала остановки — она продолжит работу бесконтрольно до конца цикла или процесса.
+
 func main() {
 	go func() {
 		for i := 0; i < 100; i++ {

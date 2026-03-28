@@ -5,8 +5,10 @@ import (
 	"time"
 )
 
-// Two producers send to ch1 and ch2 with different delays. Receive both
-// messages in arrival order using select (sequential reads are wrong here).
+// Два канала; продюсеры кладут строки с разной задержкой (один быстрее, другой медленнее).
+// Задача: прочитать оба сообщения в порядке готовности каналов (кто первый положил данные),
+// а не в фиксированном порядке «сначала ch1, потом ch2».
+
 func main() {
 	ch1 := make(chan string)
 	ch2 := make(chan string)
